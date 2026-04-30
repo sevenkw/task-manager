@@ -43,4 +43,4 @@ volumes/postgres/
 .idea/
 
 # Local sessions log
-sessions.md
+SESSION_STATE.md
