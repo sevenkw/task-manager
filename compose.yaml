@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16.1
+    container_name: taskmanager-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: taskmanager
+      POSTGRES_USER: dbuser
+      POSTGRES_PASSWORD: 12345
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -d $$POSTGRES_DB -U $$POSTGRES_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
