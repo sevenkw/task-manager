@@ -37,10 +37,10 @@ build/
 
 ### Mac OS ###
 .DS_Store
-# Local runtime data
-volumes/postgres/
-.idea/
 
 # Local runtime data
 volumes/postgres/
 .idea/
+
+# Local sessions log
+sessions.md
